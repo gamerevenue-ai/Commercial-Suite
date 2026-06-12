@@ -190,11 +190,14 @@ def demo_project() -> GameProject:
         dev_cost=850_000,
         launch_date="2026-09-15",
         comps=comps,
+        # Names/dates match config/steam_calendar.yaml so the Promotion
+        # Workbench recognizes the seasonal pick; the custom sale sits 9 days
+        # before Winter Sale to demonstrate the cannibalization detector.
         events=[
-            SaleEvent(name="Autumn Sale 2026", start="2026-11-25", end="2026-12-02",
+            SaleEvent(name="Winter Sale", start="2026-12-17", end="2027-01-04",
                       discount_pct=20, event_type="tentpole"),
-            SaleEvent(name="Winter Sale 2026", start="2026-12-18", end="2027-01-02",
-                      discount_pct=25, event_type="tentpole"),
+            SaleEvent(name="Holiday Kickoff Sale", start="2026-12-03", end="2026-12-08",
+                      discount_pct=30, event_type="custom"),
         ],
         is_demo=True,
     )

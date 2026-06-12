@@ -120,8 +120,11 @@ def generate_insights(project: GameProject) -> list[Insight]:
     # ── 1. Pricing: positioning vs the comp band ─────────────────────────
     if rec:
         cur, lo, hi = project.base_price, rec.band_low, rec.band_high
-        cur_net = pricing.net_at_price(project, cur)["p50"] if project.has_forecast else None
-        rec_net = pricing.net_at_price(project, rec.rec_price)["p50"] if project.has_forecast else None
+        # Elasticity-adjusted (curve) nets so price-move impacts are honest.
+        _cur = pricing.curve_net_at(curve, cur)
+        _rec = pricing.curve_net_at(curve, rec.rec_price)
+        cur_net = _cur["p50"] if _cur else None
+        rec_net = _rec["p50"] if _rec else None
 
         if cur > hi + 0.01:
             out.append(Insight(

@@ -25,7 +25,11 @@ import yaml
 
 logger = logging.getLogger(__name__)
 
-_ASSUMPTIONS_PATH = "config/assumptions.yaml"
+# Resolved relative to this file (not the process cwd) so the app and batch
+# scripts work no matter where they're launched from. Same pattern as
+# revenue_optimizer.load_steam_calendar.
+import os as _os
+_ASSUMPTIONS_PATH = _os.path.join(_os.path.dirname(__file__), "..", "config", "assumptions.yaml")
 
 
 def _load_assumptions() -> dict:

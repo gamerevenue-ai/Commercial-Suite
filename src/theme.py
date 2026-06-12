@@ -101,7 +101,13 @@ p, li {{ color: {BODY}; }}
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }}
 [data-testid="stMetricLabel"] {{ color: {MUTED}; font-size: 0.78rem; }}
-[data-testid="stMetricValue"] {{ color: {INK}; font-weight: 650; }}
+[data-testid="stMetricValue"] {{
+  color: {INK}; font-weight: 650;
+  font-size: clamp(1.25rem, 1.6vw, 1.9rem);  /* survives narrow columns */
+}}
+/* Deltas are used as quiet captions, not up/down signals — hide the arrow. */
+[data-testid="stMetricDelta"] svg {{ display: none; }}
+[data-testid="stMetricDelta"] {{ font-size: 0.78rem; }}
 
 /* Buttons */
 .stButton button[kind="primary"], .stDownloadButton button[kind="primary"] {{

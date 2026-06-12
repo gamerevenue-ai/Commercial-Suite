@@ -63,12 +63,13 @@ else:
 
 if proj.has_forecast:
     at_price = rec.rec_price if rec else proj.base_price
-    nets = pricing.net_at_price(proj, at_price)
+    # Elasticity-adjusted nets from the curve so price comparisons are honest.
+    nets = pricing.curve_net_at(curve, at_price) or pricing.net_at_price(proj, at_price)
     k2.metric("Year-1 net (P50)", fmt_usd(nets["p50"]),
               f"{fmt_usd(nets['p10'])} – {fmt_usd(nets['p90'])} range", delta_color="off",
-              help=f"At {fmt_price(at_price)} · {fmt_units(proj.units_p50)} P50 units · "
-                   f"net of 30% platform share, 12% blended VAT, {nets['asp_factor']:.0%} ASP factor")
-    cur_nets = pricing.net_at_price(proj, proj.base_price)
+              help=f"At {fmt_price(at_price)} · net of 30% platform share, 12% blended VAT, "
+                   f"{nets['asp_factor']:.0%} year-1 ASP factor · demand response included")
+    cur_nets = pricing.curve_net_at(curve, proj.base_price) or pricing.net_at_price(proj, proj.base_price)
     upside = nets["p50"] - cur_nets["p50"]
     k3.metric("Upside vs current price", fmt_signed_usd(upside) if abs(upside) >= 1 else "$0",
               f"current {fmt_price(proj.base_price)}", delta_color="off")

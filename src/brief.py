@@ -17,7 +17,8 @@ def executive_brief(project: GameProject, insights: list[Insight],
     curve = pricing.project_curve(project)
     rec = pricing.recommend_price(project, curve)
     conf = composite_confidence(project)
-    nets = pricing.net_at_price(project, rec.rec_price if rec else project.base_price) \
+    at_price = rec.rec_price if rec else project.base_price
+    nets = (pricing.curve_net_at(curve, at_price) or pricing.net_at_price(project, at_price)) \
         if project.has_forecast else None
 
     lines = [
@@ -42,7 +43,8 @@ def executive_brief(project: GameProject, insights: list[Insight],
         lines += [
             "",
             "## Modeled year-1 outcome (at recommended price)",
-            f"- Expected (P50): **{fmt_usd(nets['p50'])}** net · {fmt_units(project.units_p50)} units",
+            f"- Expected (P50): **{fmt_usd(nets['p50'])}** net · "
+            f"{fmt_units(nets.get('units', project.units_p50))} units",
             f"- Range: {fmt_usd(nets['p10'])} (P10) to {fmt_usd(nets['p90'])} (P90)",
             f"- Net = gross × 70% platform share × 88% blended VAT × {nets['asp_factor']:.0%} year-1 ASP factor",
         ]
