@@ -1,0 +1,12 @@
+# GameRevenue Enterprise — Streamlit theme baseline.
+# Fine-grained styling lives in src/theme.py; this sets the native widget palette.
+
+[theme]
+base = "light"
+primaryColor = "#4f46e5"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8fafc"
+textColor = "#0f172a"
+
+[browser]
+gatherUsageStats = false
